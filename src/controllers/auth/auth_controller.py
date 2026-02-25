@@ -12,6 +12,7 @@ router = APIRouter()
 
 
 @router.post("/login/", status_code=status.HTTP_204_NO_CONTENT)
+@inject
 async def login(
     username: Annotated[str, Query()],
     logic: Annotated[AuthLogic, Depends(Provide[Container.auth_logic])]
